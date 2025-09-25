@@ -77,7 +77,7 @@
 
       /* Change to "-" when active */
       .accordion-item.active .accordion-header::after {
-        content: "−";
+        content: "-";
         transform: rotate(0deg);
       }
 
@@ -128,16 +128,70 @@
     <button id="modeToggle">Switch to Multi-Open Mode</button>
 
     <script>
+      const headers = document.querySelectorAll('.accordion-header');
       const modeToggleBtn = document.getElementById('modeToggle');
+      
       let singleMode = true;
 
       modeToggleBtn.addEventListener('click', () => {
         singleMode = !singleMode;
         if (singleMode) {
           modeToggleBtn.textContent = 'Switch to Multi-Open Mode';
+          closeAllSections();
         } else {
           modeToggleBtn.textContent = 'Switch to Single-Open Mode';
         }
+      });
+      
+      function closeAllSections() {
+        headers.forEach(h => {
+          const item = h.parentElement;
+          const content = h.nextElementSibling;
+          item.classList.remove('active');
+          content.style.maxHeight = '0';
+        });
+      }
+
+      function closeAllExceptOne(keepOpenItem = null) {
+        headers.forEach(h => {
+          const item = h.parentElement;
+          const content = h.nextElementSibling;
+          if (item !== keepOpenItem) {
+            item.classList.remove('active');
+            content.style.maxHeight = '0';
+          }
+        });
+      }
+
+      headers.forEach(header => {
+        header.addEventListener('click', () => {
+          const clickedItem = header.parentElement;
+          const content = header.nextElementSibling;
+          const isActive = clickedItem.classList.contains('active');
+
+          if (singleMode) {
+            if (isActive) {
+              clickedItem.classList.remove('active');
+              content.style.maxHeight = '0';
+              console.log('Section closed:', header.textContent.trim());
+            } else {
+              closeAllExceptOne(clickedItem);
+              clickedItem.classList.add('active');
+              content.style.maxHeight = content.scrollHeight + 'px';
+              console.log('Section is now active:', header.textContent.trim());
+            }
+          } else {
+            if (isActive) {
+              clickedItem.classList.remove('active');
+              content.style.maxHeight = '0';
+              console.log('Section closed:', header.textContent.trim());
+            } else {
+              clickedItem.classList.add('active');
+              content.style.maxHeight = content.scrollHeight + 'px';
+              console.log('Section is now active:', header.textContent.trim());
+            }
+          }
+        });
       });
     </script>
   </body>
