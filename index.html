@@ -15,6 +15,23 @@
         background-color: #f5f5f5;
       }
 
+      /* Button styling */
+      #modeToggle {
+        display: block;
+        margin: 0 auto 20px auto;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        background-color: #0066cc;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+      }
+      #modeToggle:hover {
+        background-color: #004a99;
+      }
+
       /* Accordion container */
       .accordion {
         max-width: 600px;
@@ -107,5 +124,21 @@
         </div>
       </div>
     </div>
+
+    <button id="modeToggle">Switch to Multi-Open Mode</button>
+
+    <script>
+      const modeToggleBtn = document.getElementById('modeToggle');
+      let singleMode = true;
+
+      modeToggleBtn.addEventListener('click', () => {
+        singleMode = !singleMode;
+        if (singleMode) {
+          modeToggleBtn.textContent = 'Switch to Multi-Open Mode';
+        } else {
+          modeToggleBtn.textContent = 'Switch to Single-Open Mode';
+        }
+      });
+    </script>
   </body>
 </html>
